@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Tupoksi Kecamatan Dumai Kota</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .org-line { width: 2px; background-color: #cbd5e1; margin: 0 auto; }
+        .node-btn { transition: all 0.2s; }
+        .node-btn:hover { transform: translateY(-2px); shadow: md; }
+        .active-node { 
+            background-color: #1e293b !important; 
+            color: #fbbf24 !important; 
+            border-color: #fbbf24 !important;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <header class="bg-slate-900 text-white border-b-4 border-amber-500 shadow-lg shrink-0 z-20">
+        <div class="px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">ANALISIS TUPOKSI & WEWENANG</h1>
+                <p class="text-xs text-slate-400">Dasar Hukum: Perwako Dumai No. 72 Tahun 2016</p>
+            </div>
+            <div class="hidden md:block">
+                <div class="flex items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded border border-slate-700">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="searchInput" placeholder="Cari: Sampah, Tanah, Banjir..." class="bg-transparent text-sm focus:outline-none text-white w-48">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex flex-1 overflow-hidden">
+        
+        <div class="w-full md:w-5/12 lg:w-4/12 bg-white border-r border-slate-200 flex flex-col overflow-y-auto">
+            <div class="p-6">
+                <h3 class="font-bold text-slate-700 mb-6 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    Struktur Organisasi
+                </h3>
+
+                <div class="flex flex-col items-center w-full">
+                    <button onclick="loadData('camat')" id="btn-camat" class="node-btn active-node w-32 p-3 rounded-lg bg-blue-50 border-2 border-blue-200 text-blue-900 font-bold text-sm shadow-sm z-10">
+                        CAMAT
+                    </button>
+                    
+                    <div class="org-line h-6"></div>
+                    
+                    <div class="w-full grid grid-cols-2 gap-4">
+                        <div class="col-span-2 flex justify-center">
+                            <button onclick="loadData('sekcam')" id="btn-sekcam" class="node-btn w-32 p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-xs shadow-sm">
+                                SEKRETARIS
+                            </button>
+                        </div>
+                        <div class="flex justify-end pr-2 relative">
+                             <div class="absolute top-[-10px] right-0 w-[50%] h-[20px] border-r-2 border-t-2 border-slate-300 rounded-tr-lg"></div>
+                             <button onclick="loadData('subbag-ren')" id="btn-subbag-ren" class="node-btn mt-2 w-28 p-2 rounded bg-slate-50 border border-slate-200 text-slate-600 text-[10px] text-center">
+                                Subbag RenKeu
+                            </button>
+                        </div>
+                        <div class="flex justify-start pl-2 relative">
+                            <div class="absolute top-[-10px] left-0 w-[50%] h-[20px] border-l-2 border-t-2 border-slate-300 rounded-tl-lg"></div>
+                            <button onclick="loadData('subbag-tu')" id="btn-subbag-tu" class="node-btn mt-2 w-28 p-2 rounded bg-slate-50 border border-slate-200 text-slate-600 text-[10px] text-center">
+                                Subbag Umpeg
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="w-full border-t-2 border-slate-300 mt-6 mb-4 relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white px-2 text-[10px] text-slate-400 font-bold tracking-widest">SEKSI TEKNIS</div>
+                    </div>
+
+                    <div class="w-full space-y-3 px-2">
+                        <button onclick="loadData('pemerintahan')" id="btn-pemerintahan" class="node-btn w-full p-3 rounded bg-white border-l-4 border-indigo-500 shadow-sm text-left pl-4 hover:bg-indigo-50">
+                            <div class="font-bold text-sm text-slate-700">1. Seksi Pemerintahan</div>
+                            <div class="text-[10px] text-slate-500 mt-1">Tanah, Tapal Batas & Kependudukan</div>
+                        </button>
+
+                        <button onclick="loadData('pembangunan')" id="btn-pembangunan" class="node-btn w-full p-3 rounded bg-white border-l-4 border-rose-500 shadow-sm text-left pl-4 hover:bg-rose-50">
+                            <div class="font-bold text-sm text-slate-700">2. Seksi Pembangunan</div>
+                            <div class="text-[10px] text-slate-500 mt-1">Drainase, Sampah & Infrastruktur</div>
+                        </button>
+
+                        <button onclick="loadData('pmd')" id="btn-pmd" class="node-btn w-full p-3 rounded bg-white border-l-4 border-amber-500 shadow-sm text-left pl-4 hover:bg-amber-50">
+                            <div class="font-bold text-sm text-slate-700">3. Seksi Pemberdayaan Masy.</div>
+                            <div class="text-[10px] text-slate-500 mt-1">LPMK, PKK, & Ekonomi Warga</div>
+                        </button>
+
+                        <button onclick="loadData('kesos')" id="btn-kesos" class="node-btn w-full p-3 rounded bg-white border-l-4 border-teal-500 shadow-sm text-left pl-4 hover:bg-teal-50">
+                            <div class="font-bold text-sm text-slate-700">4. Seksi Kesejahteraan Sosial</div>
+                            <div class="text-[10px] text-slate-500 mt-1">Stunting, Bencana & Bansos</div>
+                        </button>
+
+                        <button onclick="loadData('trantib')" id="btn-trantib" class="node-btn w-full p-3 rounded bg-white border-l-4 border-slate-600 shadow-sm text-left pl-4 hover:bg-slate-100">
+                            <div class="font-bold text-sm text-slate-700">5. Seksi Trantibum</div>
+                            <div class="text-[10px] text-slate-500 mt-1">Penegakan Perda & Keamanan</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full md:w-7/12 lg:w-8/12 bg-slate-50 flex flex-col overflow-y-auto">
+            <div id="detail-panel" class="p-8 max-w-3xl mx-auto w-full">
+                
+                <div class="mb-6">
+                    <span id="role-badge" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-blue-100 text-blue-700">Pimpinan Wilayah</span>
+                    <h2 id="role-title" class="text-3xl font-bold text-slate-800 mt-2">Camat</h2>
+                    <p id="role-desc" class="text-slate-600 mt-2 text-lg leading-relaxed">Penyelenggara urusan pemerintahan umum, koordinator Forkopimcam, dan pembina kelurahan.</p>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-5 mb-8 shadow-sm">
+                    <h4 class="text-amber-800 text-xs font-bold uppercase tracking-wider mb-3 flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Fokus Strategis & Isu Aktual
+                    </h4>
+                    <div id="strategic-tags" class="flex flex-wrap gap-2">
+                        </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Tugas Pokok (Perwako 72/2016)</h3>
+                        <ul id="tugas-list" class="space-y-3 text-sm text-slate-600">
+                            </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Fungsi Teknis & Eksekusi Lapangan</h3>
+                        <ul id="fungsi-list" class="space-y-3 text-sm text-slate-600">
+                            </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DATA OBJECT
+        const tupoksiData = {
+            'camat': {
+                title: 'Camat',
+                badge: 'Pimpinan Wilayah',
+                desc: 'Memimpin penyelenggaraan pemerintahan, pembangunan, dan kemasyarakatan serta melimpahkan sebagian kewenangan Walikota.',
+                strategic: ['Penanggung Jawab Banjir Rob', 'Koordinator Forkopimcam', 'Pembina Lurah'],
+                tugas: [
+                    'Menyelenggarakan urusan pemerintahan umum (Pasal 4).',
+                    'Mengoordinasikan kegiatan pemberdayaan masyarakat.',
+                    'Mengoordinasikan upaya penyelenggaraan ketenteraman dan ketertiban umum.',
+                    'Mengoordinasikan pemeliharaan prasarana dan sarana pelayanan umum.'
+                ],
+                fungsi: [
+                    'Melaksanakan pelimpahan wewenang Bupati/Walikota (PATEN).',
+                    'Pembinaan dan pengawasan penyelenggaraan pemerintahan Kelurahan.',
+                    'Pengendalian pelaksanaan Peraturan Daerah dan Peraturan Walikota.'
+                ]
+            },
+            'sekcam': {
+                title: 'Sekretaris Kecamatan',
+                badge: 'Administrator Utama',
+                desc: 'Mengoordinasikan perencanaan, evaluasi, pelaporan, keuangan, dan pelayanan administrasi kantor.',
+                strategic: ['Reformasi Birokrasi', 'Disiplin ASN', 'Pengelolaan Aset Kantor'],
+                tugas: [
+                    'Merumuskan sasaran kegiatan kesekretariatan.',
+                    'Mengoordinasikan penyusunan rencana program dan anggaran.',
+                    'Pengelolaan urusan keuangan, perlengkapan, dan rumah tangga.'
+                ],
+                fungsi: [
+                    'Verifikasi administrasi keuangan (SPP/SPM).',
+                    'Penyusunan Laporan Kinerja Instansi Pemerintah (LKIP).',
+                    'Fasilitasi pelayanan administrasi terpadu kecamatan.'
+                ]
+            },
+            'subbag-ren': {
+                title: 'Subbag Perencanaan & Keuangan',
+                badge: 'Supporting Unit',
+                desc: 'Unit pendukung administrasi keuangan dan perencanaan program.',
+                strategic: ['SIPD', 'Realisasi Anggaran', 'Inventarisasi Aset'],
+                tugas: [
+                    'Menghimpun data untuk penyusunan Renstra dan Renja.',
+                    'Menyiapkan bahan penyusunan RKA dan DPA.',
+                    'Melaksanakan penatausahaan keuangan.'
+                ],
+                fungsi: [
+                    'Penyusunan laporan keuangan bulanan/semesteran.',
+                    'Administrasi gaji pegawai dan tunjangan.',
+                    'Sensus dan inventarisasi barang milik daerah.'
+                ]
+            },
+            'subbag-tu': {
+                title: 'Subbag Tata Usaha & Kepegawaian',
+                badge: 'Supporting Unit',
+                desc: 'Unit pendukung administrasi umum, surat menyurat, dan kepegawaian.',
+                strategic: ['Pelayanan Surat', 'Absensi Pegawai', 'Kebersihan Kantor'],
+                tugas: [
+                    'Melaksanakan urusan surat menyurat dan kearsipan.',
+                    'Mengelola administrasi kepegawaian (Kenaikan Pangkat, KGB).',
+                    'Mengatur urusan rumah tangga, protokol, dan humas.'
+                ],
+                fungsi: [
+                    'Registrasi surat masuk dan keluar.',
+                    'Fasilitasi rapat dinas dan upacara.',
+                    'Pemeliharaan gedung dan kendaraan dinas.'
+                ]
+            },
+            'pemerintahan': {
+                title: 'Seksi Pemerintahan',
+                badge: 'Teknis Pemerintahan',
+                desc: 'Ujung tombak administrasi kependudukan, pertanahan, dan batas wilayah.',
+                strategic: ['Sengketa Tanah', 'Tapal Batas Wilayah', 'Tertib Adminduk'],
+                tugas: [
+                    'Menyiapkan bahan perumusan kebijakan bidang pemerintahan.',
+                    'Fasilitasi penyelenggaraan administrasi kependudukan (KTP/KK).',
+                    'Inventarisasi dan fasilitasi sengketa tanah.'
+                ],
+                fungsi: [
+                    'Verifikasi dokumen pertanahan (SKT/SKGR).',
+                    'Fasilitasi penetapan dan penegasan batas wilayah kecamatan/kelurahan.',
+                    'Koordinasi dengan KPU/Bawaslu terkait data pemilih.',
+                    'Pembinaan administrasi RT/RW.'
+                ]
+            },
+            'pembangunan': {
+                title: 'Seksi Pembangunan',
+                badge: 'Teknis Infrastruktur',
+                desc: 'Bertanggung jawab atas fisik lingkungan, kebersihan, dan sarana prasarana.',
+                strategic: ['Penanganan Banjir/Drainase', 'Pengelolaan Sampah', 'Lampu Jalan'],
+                tugas: [
+                    'Menyiapkan bahan pembinaan dan pengawasan pembangunan.',
+                    'Koordinasi pemeliharaan prasarana dan sarana pelayanan umum.',
+                    'Pembinaan lingkungan hidup dan kebersihan.'
+                ],
+                fungsi: [
+                    'Monitoring pelaksanaan proyek fisik di wilayah kecamatan.',
+                    'Koordinasi pengangkutan sampah dan titik pembuangan sementara.',
+                    'Inventarisasi titik rawan banjir dan kerusakan drainase.',
+                    'Verifikasi lapangan untuk izin mendirikan bangunan (IMB/PBG).'
+                ]
+            },
+            'pmd': {
+                title: 'Seksi Pemberdayaan Masyarakat',
+                badge: 'Teknis Pemberdayaan',
+                desc: 'Menggerakkan partisipasi masyarakat dan ekonomi lokal.',
+                strategic: ['Musrenbang', 'PKK & Posyandu', 'UMKM & Minyak Jelantah'],
+                tugas: [
+                    'Menyiapkan bahan pemberdayaan masyarakat desa/kelurahan.',
+                    'Fasilitasi pelaksanaan Musyawarah Perencanaan Pembangunan (Musrenbang).',
+                    'Pengembangan lembaga kemasyarakatan.'
+                ],
+                fungsi: [
+                    'Pembinaan TP-PKK Kecamatan dan Kelurahan.',
+                    'Fasilitasi kegiatan Bulan Bhakti Gotong Royong Masyarakat (BBGRM).',
+                    'Pembinaan Usaha Ekonomi Kelurahan (UEK) dan Koperasi.',
+                    'Koordinasi program CSR perusahaan untuk pemberdayaan.'
+                ]
+            },
+            'kesos': {
+                title: 'Seksi Kesejahteraan Sosial',
+                badge: 'Teknis Sosial',
+                desc: 'Menangani masalah sosial, kesehatan, agama, dan bencana.',
+                strategic: ['Penurunan Stunting', 'Bantuan Korban Bencana', 'Data Kemiskinan'],
+                tugas: [
+                    'Menyiapkan bahan fasilitasi bidang sosial dan kesehatan.',
+                    'Pembinaan kehidupan keagamaan, pendidikan, dan kebudayaan.',
+                    'Penanggulangan masalah sosial dan bencana.'
+                ],
+                fungsi: [
+                    'Koordinasi Tim Percepatan Penurunan Stunting (TPPS).',
+                    'Verifikasi data warga miskin (DTKS) untuk bantuan sosial.',
+                    'Penyaluran bantuan logistik saat terjadi bencana (banjir/kebakaran).',
+                    'Fasilitasi kegiatan Karang Taruna dan organisasi kepemudaan.'
+                ]
+            },
+            'trantib': {
+                title: 'Seksi Trantibum',
+                badge: 'Teknis Keamanan',
+                desc: 'Penegak peraturan daerah dan penjaga kondusivitas wilayah.',
+                strategic: ['Penertiban PKL/Bangunan', 'Izin Keramaian', 'Siskamling'],
+                tugas: [
+                    'Menyiapkan bahan pembinaan ketenteraman dan ketertiban umum.',
+                    'Koordinasi penegakan Peraturan Daerah (Perda) dan Perkada.',
+                    'Pelaksanaan perlindungan masyarakat (Linmas).'
+                ],
+                fungsi: [
+                    'Operasi penertiban pedagang kaki lima atau bangunan liar.',
+                    'Koordinasi dengan Polsek dan Koramil untuk keamanan wilayah.',
+                    'Rekomendasi izin keramaian untuk acara masyarakat.',
+                    'Mediasi konflik sosial antar warga.'
+                ]
+            }
+        };
+
+        // RENDER FUNCTION
+        function loadData(key) {
+            const data = tupoksiData[key];
+            
+            // 1. Update Buttons Styling
+            document.querySelectorAll('.node-btn').forEach(btn => {
+                btn.classList.remove('active-node', 'bg-slate-800', 'text-white');
+                // Reset specialized colors logic handled in HTML classes, just remove active generic
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-400');
+            });
+            const activeBtn = document.getElementById(`btn-${key}`);
+            if(activeBtn) {
+                activeBtn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-400');
+            }
+
+            // 2. Update Content
+            document.getElementById('role-title').innerText = data.title;
+            document.getElementById('role-badge').innerText = data.badge;
+            document.getElementById('role-desc').innerText = data.desc;
+
+            // 3. Update Strategic Tags
+            const tagContainer = document.getElementById('strategic-tags');
+            tagContainer.innerHTML = data.strategic.map(tag => {
+                // Highlight keywords relevant to User Context (Banjir, Tanah, Stunting)
+                let colorClass = "bg-white text-slate-600 border-slate-200";
+                if(tag.includes('Banjir') || tag.includes('Sampah') || tag.includes('Tanah') || tag.includes('Stunting')) {
+                    colorClass = "bg-amber-100 text-amber-800 border-amber-300 font-bold";
+                }
+                return `<span class="px-3 py-1 text-xs border rounded-full ${colorClass}">${tag}</span>`;
+            }).join('');
+
+            // 4. Update Lists
+            document.getElementById('tugas-list').innerHTML = data.tugas.map(item => 
+                `<li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-blue-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>${item}</span>
+                </li>`
+            ).join('');
+
+            document.getElementById('fungsi-list').innerHTML = data.fungsi.map(item => 
+                `<li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-amber-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span>${item}</span>
+                </li>`
+            ).join('');
+        }
+
+        // Search Filter
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase();
+            if(keyword.length < 3) return;
+
+            for (const [key, value] of Object.entries(tupoksiData)) {
+                const combinedText = (value.title + value.desc + value.strategic.join(' ') + value.fungsi.join(' ')).toLowerCase();
+                if (combinedText.includes(keyword)) {
+                    loadData(key); // Load first match
+                    break;
+                }
+            }
+        });
+
+        // Init
+        loadData('camat');
+
+    </script>
+</body>
+</html>
